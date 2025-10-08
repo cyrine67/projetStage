@@ -1,0 +1,421 @@
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <meta name="description" content="">
+        <meta name="author" content="">
+        <base href="/">
+
+        <title>Topic Listing Bootstrap 5 Template</title>
+
+        <!-- CSS FILES -->        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+
+<!--
+
+TemplateMo 590 topic listing
+
+https://templatemo.com/tm-590-topic-listing
+
+-->
+    </head>
+    
+    <body id="top">
+
+        <main>
+
+            <nav class="navbar navbar-expand-lg" style="background-color: #80d0c7; color:white;">
+                <div class="container">
+                    <a class="navbar-brand" href="index.html">
+                        <i class="bi-back"></i>
+                        <span>Topic</span>
+                    </a>
+
+                    <div class="d-lg-none ms-auto me-4">
+                        <a href="#top" class="navbar-icon bi-person smoothscroll"></a>
+                    </div>
+    
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+    
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-lg-5 me-lg-auto">
+                            <li class="nav-item">
+                                <a class="nav-link click-scroll" href="#section_1">Home</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link click-scroll" href="#section_2">Browse Topics</a>
+                            </li>
+    
+                            <li class="nav-item">
+                                <a class="nav-link click-scroll" href="#section_3">How it works</a>
+                            </li>
+    
+                            <li class="nav-item">
+                                <a class="nav-link click-scroll" href="#section_5">Contact</a>
+                            </li>
+                        </ul>
+                        <div class="d-none d-lg-block" style="padding-right: 10px;">
+                            <div>
+                                <button class="btn btn-info" *ngIf="!isLoggedIn" data-bs-toggle="modal" data-bs-target="#LoginModal">Login</button>
+                                <button class="btn btn-danger" *ngIf="isLoggedIn" (click)="logout()">Logout</button>
+                              </div>
+
+                        </div>
+                        <div class="d-none d-lg-block">
+                            <a href="/profile" class="navbar-icon bi-person smoothscroll"></a>
+                        </div>
+                    </div>
+
+                </div>
+            </nav>
+            
+
+            <section class="hero-section d-flex justify-content-center align-items-center" id="section_1">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-8 col-12 mx-auto">
+                            <h1 class="text-white text-center">Choose Your Ideal Internship</h1>
+                            <h6 class="text-center">Apply easily and create your account to start your journey with us.</h6>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section class="explore-section section-padding" id="section_2">
+                <div class="container">
+
+                        <div class="col-12 text-center">
+                            <h1 class="mb-4">Browse Internships</h1>
+                        </div>
+                        
+                </div> 
+
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="tab-content" id="myTabContent">
+                                <div class="tab-pane fade show active" id="design-tab-pane" role="tabpanel" aria-labelledby="design-tab" tabindex="0">
+                                    <div class="row">
+                                        <div>
+                                            <div class="custom-block bg-white shadow-lg">
+                                                <div class="container mt-4">
+                                                    <div>
+ 
+                                                        <div>
+                                                            <table class="table table-bordered">
+                                                                <thead>
+                                                                  <tr>
+                                                                    <th scope="col">description</th>
+                                                                    <th scope="col">Type</th>
+                                                                    <th scope="col">Date Debut</th>
+                                                                    <th scope="col">Date Fin</th>
+                                                                    <th scope="col">Consulter</th>
+                                                                  </tr>
+                                                                </thead>
+                                                                <tbody>
+
+                                                                  <tr *ngFor="let stage of stages">
+                                                                    <td>{{ stage.description.length > 100 ? (stage.description | slice:0:100) + '...' : stage.description }}</td>
+                                                                    <td>{{stage.type}}</td>
+                                                                    <td>{{stage.datedebut}}</td>
+                                                                    <td>{{stage.datefin}}</td>
+                                                                    <td>
+                                                                        <button class="btn btn-info" (click)="openStageModal(stage)">
+                                                                            View
+                                                                        </button>
+                                                                    </td>
+                                                                  </tr>
+
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>        
+                                                        
+            </section>
+
+
+            <section class="timeline-section section-padding" id="section_3">
+                <div class="section-overlay"></div>
+
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-12 text-center">
+                            <h2 class="text-white mb-4">How does it work?</h2>
+                        </div>
+
+                        <div class="col-lg-10 col-12 mx-auto">
+                            <div class="timeline-container">
+                                <ul class="vertical-scrollable-timeline" id="vertical-scrollable-timeline">
+                                    <div class="list-progress">
+                                        <div class="inner"></div>
+                                    </div>
+                        
+                                    <li>
+                                        <h4 class="text-white mb-3">Create an Account with Your CV</h4>
+                                        <p class="text-white">Sign up on our platform by creating an account and uploading your CV. This helps us understand your qualifications and interests.</p>
+                                        <div class="icon-holder">
+                                          <i class="bi-person-check"></i>
+                                        </div>
+                                    </li>
+                                    
+                                    <li>
+                                        <h4 class="text-white mb-3">Apply to Your Desired Internship</h4>
+                                        <p class="text-white">Browse through available internships and apply to those that match your career goals and interests. The application process is straightforward and user-friendly.</p>
+                                        <div class="icon-holder">
+                                          <i class="bi-file-earmark-text"></i>
+                                        </div>
+                                    </li>
+                        
+                                    <li>
+                                        <h4 class="text-white mb-3">Wait for the Email Response</h4>
+                                        <p class="text-white">After applying, keep an eye on your email for updates. You'll receive notifications on whether your application has been accepted or if further steps are needed.</p>
+                                        <div class="icon-holder">
+                                          <i class="bi-envelope-open"></i>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact-section section-padding section-bg" id="section_5">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-12 col-12 text-center">
+                            <h1 class="mb-5">Get in touch</h1>
+                        </div>
+
+                        <div class="col-lg-5 col-12 mb-4 mb-lg-0">
+                            <iframe class="google-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2595.065641062665!2d-122.4230416990949!3d37.80335401520422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858127459fabad%3A0x808ba520e5e9edb7!2sFrancisco%20Park!5e1!3m2!1sen!2sth!4v1684340239744!5m2!1sen!2sth" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6 col-12 mb-3 mb-lg- mb-md-0 ms-auto">
+                            <h4 class="mb-3">Head office</h4>
+
+                            <p>13 Rue Hedi Nouira, Tunis </p>
+
+                            <hr>
+
+                            <p class="d-flex align-items-center mb-1">
+                                <span class="me-2">Phone</span>
+
+                                <a  class="site-footer-link">
+                                    (+216) 71 839 000 - Fax : (+216) 71 839 113
+                                </a>
+                            </p>
+
+                            <p class="d-flex align-items-center">
+                                <span class="me-2">Email</span>
+
+                                <a  class="site-footer-link">
+                                    brc&#64;poste.tn
+                                </a>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+           
+            <!-- Sign in Modal -->
+            <div class="modal fade" id="LoginModal" tabindex="-1" aria-labelledby="LoginModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-6 col-12 mx-auto shadow-lg">
+                                    <div class="card p-5 shadow-lg">
+                                        <h3 class="text-center mb-4">Login</h3>
+                                        <!-- login.component.html -->
+                                        <form (ngSubmit)="login()">
+                                            <div class="form-group mb-3">
+                                            <label for="email" class="form-label">Email address</label>
+                                            <input type="email" [(ngModel)]="email" name="email" class="form-control" id="email" placeholder="Enter your email" required>
+                                            </div>
+                                            <div class="form-group mb-3">
+                                            <label for="password" class="form-label">Password</label>
+                                            <input type="password" [(ngModel)]="password" name="password" class="form-control" id="password" placeholder="Enter your password" required>
+                                            </div>
+                                            <div *ngIf="errorMessage" class="alert alert-danger">
+                                            {{ errorMessage }}
+                                            </div>
+                                            <button type="submit" class="btn btn-primary w-100">Login</button>
+                                        </form>   
+                                        <p class="text-center mt-3">Don't have an account? <a type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">Register here</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+  
+
+            <!-- Sign up Modal -->
+<div class="modal fade" id="createModal" tabindex="-1" aria-labelledby="createModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-10 col-12 mx-auto">
+                        <div class="card p-5 shadow-lg">
+                            <h3 class="text-center mb-4">Register</h3>
+                            <form (ngSubmit)="onSubmit()" #userForm="ngForm">
+                                <div class="row">
+                                  <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                      <label for="nom" class="form-label">Nom</label>
+                                      <input type="text" class="form-control" id="nom" name="nom" [(ngModel)]="newUser.nom" placeholder="Enter your last name" required>
+                                    </div>
+                                    <div class="form-group mb-3">
+                                      <label for="prenom" class="form-label">Prenom</label>
+                                      <input type="text" class="form-control" id="prenom" name="prenom" [(ngModel)]="newUser.prenom" placeholder="Enter your first name" required>
+                                    </div>
+                                    <div class="form-group mb-3">
+                                      <label for="email" class="form-label">Email address</label>
+                                      <input type="email" class="form-control" id="email" name="email" [(ngModel)]="newUser.email" placeholder="Enter your email" required>
+                                    </div>
+                                    <div class="form-group mb-3">
+                                      <label for="telephone" class="form-label">Telephone</label>
+                                      <input type="tel" class="form-control" id="telephone" name="telephone" [(ngModel)]="newUser.telephone" placeholder="Enter your phone number" required>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                      <label for="niveau" class="form-label">Niveau</label>
+                                      <input type="text" class="form-control" id="niveau" name="niveau" [(ngModel)]="newUser.niveau" placeholder="Enter your level" required>
+                                    </div>
+                                    <div class="form-group mb-3">
+                                      <label for="specialite" class="form-label">Specialite</label>
+                                      <input type="text" class="form-control" id="specialite" name="specialite" [(ngModel)]="newUser.specialite" placeholder="Enter your specialty" required>
+                                    </div>
+                                    <div class="form-group mb-3">
+                                      <label for="date_naissance" class="form-label">Date de Naissance</label>
+                                      <input type="date" class="form-control" id="date_naissance" name="date_naissance" [(ngModel)]="newUser.date_naissance"  required>
+                                    </div>
+                                    <div class="form-group mb-3">
+                                        <label for="cv" class="form-label">CV</label>
+                                        <input type="file" class="form-control" id="CV" accept="image/*" (change)="onFileChange($event)" required name="CV">
+                                    </div>
+                                  </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Register</button>
+                            </form>                              
+                            <p class="text-center mt-3">Already have an account? <a type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">Login here</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <!-- View Stage Modal -->
+<div class="modal fade" id="stageModal" tabindex="-1" aria-labelledby="stageModalLabel" aria-hidden="true" *ngIf="selectedStage">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="stageModalLabel">Internship Details</h5>
+                <button type="button" class="btn-close" (click)="closeStageModal()"></button>
+            </div>
+            <div class="modal-body">
+                <div class="card p-4">
+                    <p><strong>Description:</strong> {{ selectedStage?.description }}</p>
+                    <p><strong>Theme:</strong> {{ selectedStage?.theme }}</p>
+                    <p><strong>Type:</strong> {{ selectedStage?.type }}</p>
+                    <p><strong>Sujet:</strong> {{ selectedStage?.sujet }}</p>
+                    <p><strong>Duree:</strong> {{ selectedStage?.duree }}</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="closeStageModal()">Close</button>
+                <a *ngIf="!hasApplied"   class="btn btn-primary" (click)="applyToStage(selectedStage?.id)">Apply</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        </main>
+
+        <footer class="site-footer section-padding">
+            <div class="container">
+                <div class="row">
+
+                    <div class="col-lg-3 col-12 mb-4 pb-2">
+                        <a class="navbar-brand mb-2" href="index.html">
+                            <i class="bi-back"></i>
+                            <span>Topic</span>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-6">
+                        <h6 class="site-footer-title mb-3">Resources</h6>
+
+                        <ul class="site-footer-links">
+                            <li class="site-footer-link-item">
+                                <a href="#" class="site-footer-link">Home</a>
+                            </li>
+
+                            <li class="site-footer-link-item">
+                                <a href="#" class="site-footer-link">How it works</a>
+                            </li>
+
+                            <li class="site-footer-link-item">
+                                <a href="#" class="site-footer-link">FAQs</a>
+                            </li>
+
+                            <li class="site-footer-link-item">
+                                <a href="#" class="site-footer-link">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-12 mt-4 mt-lg-0 ms-auto">
+                    
+                        <p class="copyright-text mt-lg-5 mt-4">Copyright © 2048 Topic Listing Center. All rights reserved.
+                        <br><br>Design: <a rel="nofollow" href="https://templatemo.com" target="_blank">TemplateMo</a> Distribution <a href="https://themewagon.com">ThemeWagon</a></p>
+                        
+                    </div>
+
+                </div>
+            </div>
+        </footer>
+
+        <!-- JAVASCRIPT FILES -->
+        <script src="../assets/js/jquery.min.js"></script>
+        <script src="../assets/js/bootstrap.bundle.min.js"></script>
+        <script src="../assets/js/jquery.sticky.js"></script>
+        <script src="../assets/js/click-scroll.js"></script>
+        <script src="../assets/js/custom.js"></script>
+
+    </body>
+</html>

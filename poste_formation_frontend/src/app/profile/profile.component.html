@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Profile - Topic Listing Bootstrap 5 Template</title>
+
+    <!-- CSS FILES -->        
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+    <link href="../../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../../assets/css/bootstrap-icons.css" rel="stylesheet">
+    <link href="../../assets/css/templatemo-topic-listing.css" rel="stylesheet">      
+</head>
+
+<body id="top">
+    <main>
+        <nav class="navbar navbar-expand-lg" style="background-color: #80d0c7; color:white;">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <i class="bi-back"></i>
+                    <span>Topic</span>
+                </a>
+
+                <div class="d-lg-none ms-auto me-4">
+                    <a href="#top" class="navbar-icon bi-person smoothscroll"></a>
+                </div>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-lg-5 me-lg-auto">
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="#section_1">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="#section_2">Browse Topics</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="#section_3">How it works</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link click-scroll" href="#section_5">Contact</a>
+                        </li>
+                    </ul>
+                    <div class="d-none d-lg-block">
+                        <a href="/profile" class="navbar-icon bi-person smoothscroll"></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <header class="site-header d-flex flex-column justify-content-center align-items-center">
+            <div class="container">
+                <div class="container">
+                    <div class="row justify-content-center align-items-center">
+                        <div class="col-12 mb-5">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="index.html">Homepage</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">Profile</li>
+                                </ol>
+                            </nav>
+                            <h2 class="text-white">John Doe's Profile</h2>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td style="width: 50%; vertical-align: top;">
+                                        <div class="bg-white shadow-lg p-3">
+                                          <table class="table" *ngIf="user">
+                                            <tr>
+                                              <th>Nom:</th>
+                                              <td>{{ user.nom }}</td>
+                                            </tr>
+                                            <tr>
+                                              <th>Prenom:</th>
+                                              <td>{{ user.prenom }}</td>
+                                            </tr>
+                                            <tr>
+                                              <th>Email:</th>
+                                              <td>{{ user.email }}</td>
+                                            </tr>
+                                            <tr>
+                                              <th>Telephone:</th>
+                                              <td>{{ user.telephone }}</td>
+                                            </tr>
+                                            <ng-container *ngIf="user.role === 'encadrant'; else otherUserInfo">
+                                              <tr>
+                                                <th>Departement:</th>
+                                                <td>{{ user.departement }}</td>
+                                              </tr>
+                                            </ng-container>
+                                            <ng-template #otherUserInfo>
+                                              <tr>
+                                                <th>Niveau:</th>
+                                                <td>{{ user.niveau }}</td>
+                                              </tr>
+                                              <tr>
+                                                <th>Specialite:</th>
+                                                <td>{{ user.specialite }}</td>
+                                              </tr>
+                                              <tr>
+                                                <th>Date de Naissance:</th>
+                                                <td>{{ user.date_naissance | date }}</td>
+                                              </tr>
+                                            </ng-template>
+                                          </table>
+                                          <button *ngIf="user.role === 'stagiaire'" class="btn btn-info" (click)="openuserModal(user)" style="margin-right: 10px;">
+                                            Edit
+                                          </button>
+                                        </div>
+                                    </td>
+                                    <td style="width: 50%; vertical-align: top;">
+                                        <div class="card shadow-lg mb-4"  *ngIf="user.role === 'stagiaire'">
+                                            <img src="path/to/cv-image.jpg" class="card-img-top" alt="CV Image">
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row mt-5">
+                        <div class="col-12">
+                            <!-- demandes-stage.component.html -->
+                            <ng-container *ngIf="user.role === 'stagiaire'; else otherUserInfo">
+                              <h3 class="text-center mb-4">Demandes</h3>
+                              <table class="table table-striped">
+                                  <thead>
+                                    <tr>
+                                      <th>Stage Type</th>
+                                      <th>Stage Description</th>
+                                      <th>Status</th>
+                                      <th>Cancel</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr *ngFor="let demande of demandes">
+                                      <td>{{ stages.get(demande.id)?.type || 'N/A' }}</td>
+                                      <td>{{ (stages.get(demande.id)?.description  | slice:0:75) || 'N/A' }}</td>
+                                      <td>{{ demande.etat }}</td>
+                                      <td>
+                                        <button class="btn btn-danger" style="background-color: rgb(236, 78, 78);"  (click)="deleteDemande(demande.id)">
+                                          Delete
+                                        </button>
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                              </table>
+                            </ng-container>
+                            <ng-template #otherUserInfo>
+                              <h3 class="text-center mb-4">Stages</h3>
+                              <button class="btn btn-danger">Add Stage</button>
+                              <table class="table table-striped" >
+                                <thead>
+                                  <tr>
+                                    <th>Stage Id</th>
+                                    <th>Stage Type</th>
+                                    <th>Stage Description</th>
+                                    <th>Actions</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr *ngFor="let stage of stageE.values()">
+                                    <td>{{stage.id}}</td>
+                                    <td>{{ stage.type }}</td>
+                                    <td>{{ stage.description | slice:0:75 }}</td>
+                                    <td>
+                                      <button class="btn btn-danger" style="background-color: rgb(236, 78, 78);">
+                                        Delete
+                                      </button>
+                                      <button class="btn btn-danger" style="background-color: rgb(236, 78, 78);">
+                                        Edit
+                                      </button>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                              <h3 class="text-center mb-4">Demandes</h3>
+                              <table class="table table-striped">
+                                <thead>
+                                  <tr>
+                                    <th>Stage Id</th>
+                                    <th>Etat</th>
+                                    <th>Stagiaire</th>
+                                    <th>Actions</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr *ngFor="let demande of demandes.values()">
+                                    <td>{{demande.fkStage}}</td>
+                                    <td>{{demande.etat}}</td>
+                                    <td><button class="btn btn-danger" style="background-color: rgb(236, 78, 78);"(click)="ViewStagiaire(demande.fkUser)">
+                                      View Stagiaire
+                                    </button></td>
+                                    <td>
+                                      <button class="btn btn-danger" style="background-color: rgb(236, 78, 78);">
+                                        Accept
+                                      </button>
+                                      <button class="btn btn-danger" style="background-color: rgb(236, 78, 78);">
+                                        Refuse
+                                      </button>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>                                                    
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>                
+            </div>
+        </header>
+    </main>
+
+
+
+
+
+
+    <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true" *ngIf="selecteduser">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="userModalLabel">Update Profile</h5>
+              <button type="button" class="btn-close" (click)="closeuserModal()"></button>
+            </div>
+            <div class="modal-body">
+              <div class="card p-4">
+                <div class="mb-3">
+                  <label for="nom" class="form-label"><strong>Nom:</strong></label>
+                  <input type="text" id="nom" class="form-control" [(ngModel)]="selecteduser.nom">
+                </div>
+                <div class="mb-3">
+                  <label for="prenom" class="form-label"><strong>Prénom:</strong></label>
+                  <input type="text" id="prenom" class="form-control" [(ngModel)]="selecteduser.prenom">
+                </div>
+                <div class="mb-3">
+                  <label for="email" class="form-label"><strong>Email:</strong></label>
+                  <input type="email" id="email" class="form-control" [(ngModel)]="selecteduser.email">
+                </div>
+                <div class="mb-3">
+                  <label for="telephone" class="form-label"><strong>Téléphone:</strong></label>
+                  <input type="text" id="telephone" class="form-control" [(ngModel)]="selecteduser.telephone">
+                </div>
+                <div class="mb-3">
+                    <label for="niveau" class="form-label"><strong>niveau:</strong></label>
+                    <input type="text" id="niveau" class="form-control" [(ngModel)]="selecteduser.niveau">
+                  </div>
+                <div class="mb-3">
+                  <label for="specialite" class="form-label"><strong>Specialite:</strong></label>
+                  <input type="text" id="specialite" class="form-control" [(ngModel)]="selecteduser.specialite">
+                </div>
+                <div class="mb-3">
+                    <label for="date_naissance" class="form-label"><strong>date_naissance:</strong></label>
+                    <input type="date" id="date_naissance" class="form-control" [(ngModel)]="selecteduser.date_naissance">
+                </div>
+                <div class="mb-3">
+                    <label for="CV" class="form-label"><strong>CV:</strong></label>
+                    <input type="file" id="CV" class="form-control" [(ngModel)]="selecteduser.CV">
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" (click)="closeuserModal()">Close</button>
+              <button type="button" class="btn btn-primary" (click)="updateuser()">Update</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="../../assets/js/jquery.min.js"></script>
+    <script src="../../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/jquery.sticky.js"></script>
+    <script src="../../assets/js/custom.js"></script>
+</body>
+</html>

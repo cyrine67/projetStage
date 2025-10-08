@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Admin Dashboard - Encadrant Management</title>
+
+    <!-- CSS FILES -->        
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght&#64;500;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+                    
+    <link href="../../assets/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="../../assets/css/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="../../assets/css/templatemo-topic-listing.css" rel="stylesheet">
+
+    <style>
+        .dashboard-section {
+            background-color: #f35b5b;
+            padding: 50px 0;
+        }
+        .form-section, .table-section, .encadrant-table-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .form-section h2, .table-section h2, .encadrant-table-section h2 {
+            font-size: 2rem;
+        }
+        .form-control {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <main>
+
+        <section class="dashboard-section d-flex justify-content-center align-items-center">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="encadrant-table-section shadow-lg">
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#AddEncadrantModal">
+                                Add Encadrant
+                            </button>
+                            <h2 class="text-center mb-4">Encadrants</h2>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Nom</th>
+                                        <th scope="col">Prénom</th>
+                                        <th scope="col">Email</th>
+                                        <th scope="col">Téléphone</th>
+                                        <th scope="col">departement</th>
+                                        <th scope="col">update</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dummy data, replace with dynamic data as needed -->
+                                    <tr *ngFor="let user of users">
+                                        <td>{{user.nom}}</td>
+                                        <td>{{user.prenom}}</td>
+                                        <td>{{user.email}}</td>
+                                        <td>{{user.telephone}}</td>
+                                        <td>{{user.departement}}</td>
+                                        <td>
+                                            <button class="btn btn-info" (click)="openencadrantModal(user)" style="margin-right: 10px;">
+                                                Edit
+                                            </button>
+                                            <button class="btn btn-danger" (click)="deleteUser(user.id)">
+                                                Delete
+                                              </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="table-section shadow-lg">
+                            <h2 class="text-center mb-4">Encadrant Stages</h2>
+                            <table class="table table-striped">
+                                <thead>
+                                  <tr>
+                                    <th scope="col">Encadrant</th>
+                                    <th scope="col">Stage Description</th>
+                                    <th scope="col">Stage Type</th>
+                                    <th scope="col">Durée</th>
+                                    <th scope="col">Date Debut</th>
+                                    <th scope="col">Date Fin</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <ng-container *ngFor="let encadrantWithStages of encadrantsWithStages; let i = index">
+                                    <tr *ngFor="let stage of encadrantWithStages.stages; let j = index">
+                                      <ng-container *ngIf="j === 0">
+                                        <td [attr.rowspan]="encadrantWithStages.stages.length">{{ encadrantWithStages.encadrant.prenom }}</td>
+                                      </ng-container>
+                                      <td>{{ stage.description.length > 75 ? (stage.description | slice:0:75) + '...' : stage.description }}</td>
+                                      <td>{{ stage.type }}</td>
+                                      <td>{{ stage.duree }}</td>
+                                      <td>{{ stage.datedebut }}</td>
+                                      <td>{{ stage.datefin }}</td>
+                                    </tr>
+                                  </ng-container>
+                                </tbody>
+                              </table>
+                              
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer section-padding">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-3 col-12 mb-4 pb-2">
+                    <a class="navbar-brand mb-2" href="index.html">
+                        <i class="bi-back"></i>
+                        <span>Topic</span>
+                    </a>
+                </div>
+
+                <div class="col-lg-3 col-md-4 col-6">
+                    <h6 class="site-footer-title mb-3">Resources</h6>
+
+                    <ul class="site-footer-links">
+                        <li class="site-footer-link-item">
+                            <a href="#" class="site-footer-link">Home</a>
+                        </li>
+
+                        <li class="site-footer-link-item">
+                            <a href="#" class="site-footer-link">How it works</a>
+                        </li>
+
+                        <li class="site-footer-link-item">
+                            <a href="#" class="site-footer-link">FAQs</a>
+                        </li>
+
+                        <li class="site-footer-link-item">
+                            <a href="#" class="site-footer-link">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4 col-6 mb-4 mb-lg-0">
+                    <h6 class="site-footer-title mb-3">Information</h6>
+
+                    <p class="text-white d-flex mb-1">
+                        <a href="tel: 305-240-9671" class="site-footer-link">
+                            305-240-9671
+                        </a>
+                    </p>
+
+                    <p class="text-white d-flex">
+                        <a href="mailto:info&#64;company.com" class="site-footer-link">
+                            info&#64;company.com
+                        </a>
+                    </p>
+                </div>
+
+
+            </div>
+        </div>
+
+
+
+
+
+<!-- add encadrant Modal -->
+<div class="modal fade" id="AddEncadrantModal" tabindex="-1" aria-labelledby="AddEncadrantModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 col-12 mx-auto shadow-lg">
+                        <div class="card p-5 shadow-lg">
+                            <h3 class="text-center mb-4">Encadrant</h3>
+                            <form (ngSubmit)="onSubmit()" #userForm="ngForm">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-3">
+                                        <label for="nom" class="form-label">Nom</label>
+                                        <input type="text" class="form-control" id="nom" name="nom" [(ngModel)]="newUser.nom"  placeholder="Enter your last name" required>
+                                        </div>
+                                        <div class="form-group mb-3">
+                                        <label for="prenom" class="form-label">Prenom</label>
+                                        <input type="text" class="form-control" id="prenom" name="prenom" [(ngModel)]="newUser.prenom" placeholder="Enter your first name" required>
+                                        </div>
+                                        <div class="form-group mb-3">
+                                        <label for="email" class="form-label">Email address</label>
+                                        <input type="email" class="form-control" id="email" name="email" [(ngModel)]="newUser.email"  placeholder="Enter your email" required>
+                                        </div>
+                                        <div class="form-group mb-3">
+                                        <label for="telephone" class="form-label">Telephone</label>
+                                        <input type="tel" class="form-control" id="telephone" name="telephone"[(ngModel)]="newUser.telephone" placeholder="Enter your phone number" required>
+                                        </div>
+                                        <div class="form-group mb-3">
+                                            <label for="departement" class="form-label">departement</label>
+                                            <input type="tel" class="form-control" id="departement" name="departement"[(ngModel)]="newUser.departement" placeholder="Enter your department" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Add</button>
+                            </form>                              
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div class="modal fade" id="encadrantModal" tabindex="-1" aria-labelledby="encadrantModalLabel" aria-hidden="true" *ngIf="selectedencadrant">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="encadrantModalLabel">Update Encadrant</h5>
+          <button type="button" class="btn-close" (click)="closeencadrantModal()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="card p-4">
+            <div class="mb-3">
+              <label for="nom" class="form-label"><strong>Nom:</strong></label>
+              <input type="text" id="nom" class="form-control" [(ngModel)]="selectedencadrant.nom">
+            </div>
+            <div class="mb-3">
+              <label for="prenom" class="form-label"><strong>Prénom:</strong></label>
+              <input type="text" id="prenom" class="form-control" [(ngModel)]="selectedencadrant.prenom">
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label"><strong>Email:</strong></label>
+              <input type="email" id="email" class="form-control" [(ngModel)]="selectedencadrant.email">
+            </div>
+            <div class="mb-3">
+              <label for="telephone" class="form-label"><strong>Téléphone:</strong></label>
+              <input type="text" id="telephone" class="form-control" [(ngModel)]="selectedencadrant.telephone">
+            </div>
+            <div class="mb-3">
+              <label for="departement" class="form-label"><strong>Département:</strong></label>
+              <input type="text" id="departement" class="form-control" [(ngModel)]="selectedencadrant.departement">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeencadrantModal()">Close</button>
+          <button type="button" class="btn btn-primary" (click)="updateEncadrant()">Update</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </footer>
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="../../assets/js/jquery.min.js"></script>
+    <script src="../../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/jquery.sticky.js"></script>
+    <script src="../../assets/js/custom.js"></script>
+
+</body>
+</html>
